@@ -1,0 +1,155 @@
+{
+  "categorias": [
+    { "id": 1, "nombre": "Botellas Premium" },
+    { "id": 2, "nombre": "Copas y Combinados" },
+    { "id": 3, "nombre": "Hielos y Extras" },
+    { "id": 4, "nombre": "Cachimbas" }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "categoriaId": 1,
+      "nombre": "Barceló Añejo 70cl",
+      "precio": 120,
+      "refrescosIncluidos": 10,
+      "stock": true,
+      "descripcion": "Ron dominicano añejo servido en mesa con cubitera de hielo, bengala de cortesía y 10 refrescos a elegir."
+    },
+    {
+      "id": 2,
+      "categoriaId": 1,
+      "nombre": "Puerto de Indias Strawberry 70cl",
+      "precio": 130,
+      "refrescosIncluidos": 10,
+      "stock": true,
+      "descripcion": "Ginebra sevillana con aroma a fresa natural, acompañada de cubitera, fresas laminadas y 10 tónicas o refrescos."
+    },
+    {
+      "id": 3,
+      "categoriaId": 1,
+      "nombre": "Belvedere Vodka 70cl",
+      "precio": 190,
+      "refrescosIncluidos": 10,
+      "stock": true,
+      "descripcion": "Vodka polaco super-premium de centeno Dankowskie, servicio VIP con hielo cristalino y 10 refrescos o energéticos."
+    },
+    {
+      "id": 4,
+      "categoriaId": 1,
+      "nombre": "Moët & Chandon Impérial Brut 75cl",
+      "precio": 180,
+      "refrescosIncluidos": 0,
+      "stock": true,
+      "descripcion": "Champagne francés icónico servido bien frío en champanera iluminada con bengala especial de reservado."
+    },
+    {
+      "id": 5,
+      "categoriaId": 1,
+      "nombre": "Johnnie Walker Black Label 70cl",
+      "precio": 150,
+      "refrescosIncluidos": 10,
+      "stock": false,
+      "descripcion": "Whisky escocés blended envejecido 12 años, servido con hielo y 10 refrescos incluidos."
+    },
+    {
+      "id": 6,
+      "categoriaId": 2,
+      "nombre": "Copa Nacional",
+      "precio": 12,
+      "refrescosIncluidos": 1,
+      "stock": true,
+      "descripcion": "Combinado individual con marcas nacionales estándar (ron, ginebra, vodka o whisky) y refresco de 20cl."
+    },
+    {
+      "id": 7,
+      "categoriaId": 2,
+      "nombre": "Copa Premium",
+      "precio": 15,
+      "refrescosIncluidos": 1,
+      "stock": true,
+      "descripcion": "Combinado individual con destilados de gama alta y mixer premium servido en copa balón."
+    },
+    {
+      "id": 8,
+      "categoriaId": 3,
+      "nombre": "Cubitera Hielo Extra",
+      "precio": 8,
+      "refrescosIncluidos": 0,
+      "stock": true,
+      "descripcion": "Reposición completa de cubitera VIP con hielo macizo de larga duración para la mesa."
+    },
+    {
+      "id": 9,
+      "categoriaId": 3,
+      "nombre": "Pack 4 Refrescos",
+      "precio": 16,
+      "refrescosIncluidos": 4,
+      "stock": true,
+      "descripcion": "Cuatro botellas de refresco o tónica surtidos (cola, limón, naranja, tónica o lima) para completar tu botella."
+    },
+    {
+      "id": 10,
+      "categoriaId": 4,
+      "nombre": "Shisha VIP",
+      "precio": 35,
+      "refrescosIncluidos": 0,
+      "stock": true,
+      "descripcion": "Cachimba de acero inoxidable con cazoleta premium, carbón natural y boquillas desechables para todo el reservado."
+    },
+    {
+      "id": 11,
+      "categoriaId": 1,
+      "nombre": "Vodka Eristoff black 70cl",
+      "precio": 70,
+      "refrescosIncluidos": 0,
+      "stock": true,
+      "descripcion": "Vodka Eristoff, vodka originario de Georgia con aromas intensos y dulces y una sensacion en boca sedosa y densa"
+    },
+    {
+      "id": 12,
+      "categoriaId": 1,
+      "nombre": "Seagram’s Gin 70cl",
+      "precio": 135,
+      "refrescosIncluidos": 10,
+      "stock": true,
+      "descripcion": "Ginebra seca americana destilada en frío, servida con cubitera de hielo, botánicos y 10 tónicas o refrescos a elegir."
+    },
+    {
+      "id": 13,
+      "categoriaId": 4,
+      "nombre": "Cachimba LTD",
+      "precio": 45,
+      "refrescosIncluidos": 0,
+      "stock": false,
+      "descripcion": "Cachimba edicion especial, digna de un VIP como tú."
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombreUsuario": "carlos_vip",
+      "email": "carlos@momartvip.es",
+      "fechaNacimiento": "1996-05-14",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": 2,
+      "nombreUsuario": "lucia_cadiz",
+      "email": "lucia@momartvip.es",
+      "fechaNacimiento": "1999-11-22",
+      "aceptaCondiciones": true
+    }
+  ],
+  "mensajes": [
+    {
+      "id": 1,
+      "nombre": "Carlos Méndez",
+      "correo": "carlos@momartvip.es",
+      "telefono": "600123456",
+      "prefiereLlamada": false,
+      "motivo": "reserva-mesa",
+      "mensaje": "Queremos confirmar la llegada al Reservado 04 sobre las 01:00 h.",
+      "fechaEnvio": "2026-12-05T22:30:00.000Z"
+    }
+  ]
+}

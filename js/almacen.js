@@ -1,111 +1,108 @@
 /**
- * Capa de persistencia sobre localStorage para las colecciones de MOMART VIP.
+ * Capa de acceso a datos asíncrona sobre json-server (http://localhost:3000) para MOMART VIP.
  */
 
+const URL_BASE = 'http://localhost:3000';
+
 /**
- * Genera un identificador único para nuevos registros.
- * @returns {string}
+ * Comprueba si la respuesta HTTP es correcta; en caso contrario lanza un Error.
+ * @param {Response} respuesta
+ * @param {string} accion
  */
-function generarId() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
+function verificarRespuesta(respuesta, accion) {
+  if (!respuesta.ok) {
+    throw new Error(`Error ${respuesta.status} al ${accion} (${respuesta.statusText || 'sin detalle'}).`);
   }
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 /**
- * Guarda un array completo de registros en localStorage.
+ * Obtiene todos los registros de una colección, admitiendo parámetros de consulta
+ * (búsqueda `q`, filtros exactos, `_sort`, `_order`, etc.).
  * @param {string} coleccion
- * @param {Array<Object>} registros
+ * @param {Object} [parametros={}]
+ * @returns {Promise<Array<Object>>}
  */
-function guardarColeccion(coleccion, registros) {
-  localStorage.setItem(coleccion, JSON.stringify(registros));
+export async function obtenerTodos(coleccion, parametros = {}) {
+  const query = new URLSearchParams();
+
+  Object.entries(parametros).forEach(([clave, valor]) => {
+    if (valor !== undefined && valor !== null && valor !== '') {
+      query.append(clave, String(valor));
+    }
+  });
+
+  const queryString = query.toString();
+  const url = queryString ? `${URL_BASE}/${coleccion}?${queryString}` : `${URL_BASE}/${coleccion}`;
+
+  const respuesta = await fetch(url);
+  verificarRespuesta(respuesta, `obtener ${coleccion}`);
+  return respuesta.json();
 }
 
 /**
- * Obtiene todos los registros de una colección almacenada en localStorage.
- * @param {string} coleccion
- * @returns {Array<Object>}
- */
-export function obtenerTodos(coleccion) {
-  const bruto = localStorage.getItem(coleccion);
-  if (!bruto) {
-    return [];
-  }
-
-  try {
-    const parsed = JSON.parse(bruto);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-/**
- * Busca y devuelve un registro por su id dentro de una colección.
+ * Obtiene un registro concreto por su identificador.
  * @param {string} coleccion
  * @param {string|number} id
- * @returns {Object|null}
+ * @returns {Promise<Object>}
  */
-export function obtenerPorId(coleccion, id) {
-  const registros = obtenerTodos(coleccion);
-  return registros.find((item) => String(item.id) === String(id)) ?? null;
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(`${URL_BASE}/${coleccion}/${encodeURIComponent(id)}`);
+  verificarRespuesta(respuesta, `obtener ${coleccion}/${id}`);
+  return respuesta.json();
 }
 
 /**
- * Crea un nuevo registro en la colección asignándole un id único si no lo tiene.
+ * Crea un nuevo registro en la colección (sin enviar `id` para que json-server lo genere).
  * @param {string} coleccion
  * @param {Object} dato
- * @returns {Object}
+ * @returns {Promise<Object>}
  */
-export function crear(coleccion, dato) {
-  const registros = obtenerTodos(coleccion);
-  const nuevo = {
-    ...dato,
-    id: dato.id ?? generarId(),
-  };
-  registros.push(nuevo);
-  guardarColeccion(coleccion, registros);
-  return nuevo;
+export async function crear(coleccion, dato) {
+  const datosSinId = { ...dato };
+  delete datosSinId.id;
+
+  const respuesta = await fetch(`${URL_BASE}/${coleccion}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(datosSinId),
+  });
+
+  verificarRespuesta(respuesta, `crear en ${coleccion}`);
+  return respuesta.json();
 }
 
 /**
- * Actualiza un registro existente por su id dentro de la colección.
+ * Actualiza un registro existente sustituyendo el objeto completo mediante PUT.
  * @param {string} coleccion
  * @param {string|number} id
  * @param {Object} dato
- * @returns {Object|null}
+ * @returns {Promise<Object>}
  */
-export function actualizar(coleccion, id, dato) {
-  const registros = obtenerTodos(coleccion);
-  const indice = registros.findIndex((item) => String(item.id) === String(id));
-  if (indice === -1) {
-    return null;
-  }
+export async function actualizar(coleccion, id, dato) {
+  const respuesta = await fetch(`${URL_BASE}/${coleccion}/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(dato),
+  });
 
-  const actualizado = {
-    ...registros[indice],
-    ...dato,
-    id: registros[indice].id,
-  };
-  registros[indice] = actualizado;
-  guardarColeccion(coleccion, registros);
-  return actualizado;
+  verificarRespuesta(respuesta, `actualizar ${coleccion}/${id}`);
+  return respuesta.json();
 }
 
 /**
- * Elimina un registro por su id de la colección.
+ * Elimina un registro por su identificador.
  * @param {string} coleccion
  * @param {string|number} id
- * @returns {boolean}
+ * @returns {Promise<void>}
  */
-export function borrar(coleccion, id) {
-  const registros = obtenerTodos(coleccion);
-  const filtrados = registros.filter((item) => String(item.id) !== String(id));
-  if (filtrados.length === registros.length) {
-    return false;
-  }
+export async function borrar(coleccion, id) {
+  const respuesta = await fetch(`${URL_BASE}/${coleccion}/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
 
-  guardarColeccion(coleccion, filtrados);
-  return true;
+  verificarRespuesta(respuesta, `borrar ${coleccion}/${id}`);
 }
