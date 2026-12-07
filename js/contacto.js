@@ -8,9 +8,13 @@ import {
   mostrarErrorCampo,
   conectarValidacionInteractiva,
   validarFormularioCompleto,
+  mostrarCargando,
+  mostrarListaVacia,
+  mostrarErrorServidor,
 } from './ui.js';
+import { obtenerUsuarioSesion, EVENTO_SESION_CAMBIADA } from './sesion.js';
 
-const COLECCION_MENSAJES = 'mensajesContacto';
+const COLECCION_MENSAJES = 'mensajes';
 const NOMBRE_COOKIE_CONTACTO = 'momart_vip_contacto';
 const DIAS_CADUCIDAD_COOKIE = 7;
 
@@ -33,6 +37,18 @@ const textareaMensaje = document.querySelector('#con-mensaje');
 const contadorMensaje = document.querySelector('#contador-mensaje');
 const estadoContacto = document.querySelector('#estado-contacto');
 const listaMensajes = document.querySelector('#lista-mensajes');
+const avisoSesion = document.querySelector('#aviso-sesion-contacto');
+const btnSubmit = formulario.querySelector('button[type="submit"]');
+
+/**
+ * Muestra un mensaje de estado en el formulario (éxito o error).
+ * @param {string} mensaje
+ * @param {boolean} [esError=false]
+ */
+function mostrarEstadoContacto(mensaje, esError = false) {
+  estadoContacto.textContent = mensaje;
+  estadoContacto.classList.toggle('es-error', esError);
+}
 
 /**
  * Guarda en una cookie con caducidad el nombre y correo del último envío válido.
@@ -135,50 +151,60 @@ function validarCampoContacto(campo) {
 }
 
 /**
- * Renderiza la lista dinámica de mensajes enviados.
+ * Renderiza la lista dinámica de mensajes enviados desde json-server.
  */
-function pintarMensajes() {
-  const mensajes = obtenerTodos(COLECCION_MENSAJES);
-  listaMensajes.innerHTML = '';
+async function pintarMensajes() {
+  const haySesion = Boolean(obtenerUsuarioSesion());
+  avisoSesion.classList.toggle('oculto', haySesion);
+  mostrarCargando(listaMensajes, 'Cargando mensajes...');
 
-  if (mensajes.length === 0) {
-    const vacio = document.createElement('p');
-    vacio.className = 'lista-vacia';
-    vacio.textContent = 'No hay mensajes enviados todavía.';
-    listaMensajes.appendChild(vacio);
-    return;
+  try {
+    const mensajes = await obtenerTodos(COLECCION_MENSAJES);
+    listaMensajes.innerHTML = '';
+
+    if (mensajes.length === 0) {
+      mostrarListaVacia(listaMensajes, 'No hay mensajes enviados todavía.');
+      return;
+    }
+
+    mensajes.forEach((item) => {
+      const tarjeta = document.createElement('article');
+      tarjeta.className = 'tarjeta-registro';
+
+      const titulo = document.createElement('h3');
+      titulo.textContent = `${item.nombre} — ${MOTIVOS_TEXTO[item.motivo] ?? item.motivo}`;
+
+      const correo = document.createElement('p');
+      correo.textContent = `Correo: ${item.correo}${item.telefono ? ` · Tel: ${item.telefono}` : ''}`;
+
+      const preferencia = document.createElement('p');
+      preferencia.textContent = `Prefiere llamada: ${item.prefiereLlamada ? 'Sí' : 'No'}`;
+
+      const texto = document.createElement('p');
+      texto.textContent = item.mensaje;
+
+      const acciones = document.createElement('div');
+      acciones.className = 'acciones-registro';
+
+      const btnBorrar = document.createElement('button');
+      btnBorrar.type = 'button';
+      btnBorrar.className = 'btn-peligro';
+      btnBorrar.dataset.accion = 'borrar';
+      btnBorrar.dataset.id = String(item.id);
+      btnBorrar.disabled = !haySesion;
+      btnBorrar.textContent = 'Borrar';
+
+      acciones.appendChild(btnBorrar);
+      tarjeta.append(titulo, correo, preferencia, texto, acciones);
+      listaMensajes.appendChild(tarjeta);
+    });
+  } catch (error) {
+    console.error(error);
+    mostrarErrorServidor(
+      listaMensajes,
+      'Error de conexión con el servidor al cargar los mensajes.',
+    );
   }
-
-  mensajes.forEach((item) => {
-    const tarjeta = document.createElement('article');
-    tarjeta.className = 'tarjeta-registro';
-
-    const titulo = document.createElement('h3');
-    titulo.textContent = `${item.nombre} — ${MOTIVOS_TEXTO[item.motivo] ?? item.motivo}`;
-
-    const correo = document.createElement('p');
-    correo.textContent = `Correo: ${item.correo}${item.telefono ? ` · Tel: ${item.telefono}` : ''}`;
-
-    const preferencia = document.createElement('p');
-    preferencia.textContent = `Prefiere llamada: ${item.prefiereLlamada ? 'Sí' : 'No'}`;
-
-    const texto = document.createElement('p');
-    texto.textContent = item.mensaje;
-
-    const acciones = document.createElement('div');
-    acciones.className = 'acciones-registro';
-
-    const btnBorrar = document.createElement('button');
-    btnBorrar.type = 'button';
-    btnBorrar.className = 'btn-peligro';
-    btnBorrar.dataset.accion = 'borrar';
-    btnBorrar.dataset.id = item.id;
-    btnBorrar.textContent = 'Borrar';
-
-    acciones.appendChild(btnBorrar);
-    tarjeta.append(titulo, correo, preferencia, texto, acciones);
-    listaMensajes.appendChild(tarjeta);
-  });
 }
 
 textareaMensaje.addEventListener('input', actualizarContadorMensaje);
@@ -196,9 +222,9 @@ checkLlamar.addEventListener('change', () => {
 
 conectarValidacionInteractiva(formulario, validarCampoContacto);
 
-formulario.addEventListener('submit', (evento) => {
+formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
-  estadoContacto.textContent = '';
+  mostrarEstadoContacto('');
 
   if (!validarFormularioCompleto(formulario, validarCampoContacto)) {
     return;
@@ -207,46 +233,77 @@ formulario.addEventListener('submit', (evento) => {
   const nombre = inputNombre.value.trim();
   const correo = inputCorreo.value.trim();
 
-  crear(COLECCION_MENSAJES, {
-    nombre,
-    correo,
-    telefono: inputTelefono.value.trim(),
-    prefiereLlamada: Boolean(checkLlamar.checked),
-    motivo: selectMotivo.value,
-    mensaje: textareaMensaje.value.trim(),
-    fechaEnvio: new Date().toISOString(),
-  });
+  btnSubmit.disabled = true;
+  mostrarEstadoContacto('Enviando mensaje al servidor...');
 
-  guardarCookieContacto(nombre, correo);
+  try {
+    await crear(COLECCION_MENSAJES, {
+      nombre,
+      correo,
+      telefono: inputTelefono.value.trim(),
+      prefiereLlamada: Boolean(checkLlamar.checked),
+      motivo: selectMotivo.value,
+      mensaje: textareaMensaje.value.trim(),
+      fechaEnvio: new Date().toISOString(),
+    });
 
-  formulario.reset();
-  sincronizarTelefonoObligatorio();
-  actualizarContadorMensaje();
+    guardarCookieContacto(nombre, correo);
 
-  formulario.querySelectorAll('input, select, textarea').forEach((campo) => {
-    delete campo.dataset.tocado;
-    mostrarErrorCampo(campo, null);
-  });
+    formulario.reset();
+    sincronizarTelefonoObligatorio();
+    actualizarContadorMensaje();
 
-  autorrellenarDesdeCookie();
-  estadoContacto.textContent = 'Mensaje enviado correctamente al equipo de Momart VIP.';
-  pintarMensajes();
+    formulario.querySelectorAll('input, select, textarea').forEach((campo) => {
+      delete campo.dataset.tocado;
+      mostrarErrorCampo(campo, null);
+    });
+
+    autorrellenarDesdeCookie();
+    mostrarEstadoContacto('Mensaje enviado correctamente al equipo de Momart VIP.');
+    await pintarMensajes();
+  } catch (error) {
+    console.error(error);
+    mostrarEstadoContacto(
+      'Error de conexión con el servidor. Se han conservado los datos del mensaje.',
+      true,
+    );
+  } finally {
+    btnSubmit.disabled = false;
+  }
 });
 
 // Delegación de eventos para borrar mensajes enviados
-listaMensajes.addEventListener('click', (evento) => {
+listaMensajes.addEventListener('click', async (evento) => {
   const boton = evento.target.closest('button[data-accion="borrar"]');
-  if (!boton) {
+  if (!boton || boton.disabled) {
+    return;
+  }
+
+  if (!obtenerUsuarioSesion()) {
+    mostrarEstadoContacto('Debes iniciar sesión VIP para borrar mensajes.', true);
     return;
   }
 
   const { id } = boton.dataset;
-  const registro = obtenerPorId(COLECCION_MENSAJES, id);
-  const autor = registro ? registro.nombre : 'este mensaje';
-  if (window.confirm(`¿Seguro que deseas borrar el mensaje de ${autor}?`)) {
-    borrar(COLECCION_MENSAJES, id);
-    pintarMensajes();
+
+  try {
+    const registro = await obtenerPorId(COLECCION_MENSAJES, id);
+    const autor = registro?.nombre ?? 'este mensaje';
+    if (!window.confirm(`¿Seguro que deseas borrar el mensaje de ${autor}?`)) {
+      return;
+    }
+
+    await borrar(COLECCION_MENSAJES, id);
+    mostrarEstadoContacto(`Mensaje de ${autor} eliminado correctamente.`);
+    await pintarMensajes();
+  } catch (error) {
+    console.error(error);
+    mostrarEstadoContacto('Error de conexión con el servidor al borrar el mensaje.', true);
   }
+});
+
+window.addEventListener(EVENTO_SESION_CAMBIADA, () => {
+  pintarMensajes();
 });
 
 autorrellenarDesdeCookie();

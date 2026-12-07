@@ -1,12 +1,57 @@
 /**
+ * Utilidades de renderizado de interfaz, estados asíncronos y errores accesibles.
+ */
+
+/**
  * Busca el nombre de la categoría correspondiente a un categoriaId.
  * @param {Array<{id: number, nombre: string}>} categorias
  * @param {number} categoriaId
  * @returns {string}
  */
 function obtenerNombreCategoria(categorias, categoriaId) {
-  const categoria = categorias.find((c) => c.id === categoriaId);
+  const categoria = categorias.find((c) => Number(c.id) === Number(categoriaId));
   return categoria ? categoria.nombre : 'General';
+}
+
+/**
+ * Muestra un estado de carga en el contenedor indicado.
+ * @param {HTMLElement} contenedor
+ * @param {string} [mensaje='Cargando...']
+ */
+export function mostrarCargando(contenedor, mensaje = 'Cargando...') {
+  contenedor.innerHTML = '';
+  const caja = document.createElement('p');
+  caja.className = 'estado-lista estado-cargando';
+  caja.setAttribute('role', 'status');
+  caja.textContent = mensaje;
+  contenedor.appendChild(caja);
+}
+
+/**
+ * Muestra un estado de lista vacía en el contenedor indicado.
+ * @param {HTMLElement} contenedor
+ * @param {string} [mensaje='No hay registros disponibles.']
+ */
+export function mostrarListaVacia(contenedor, mensaje = 'No hay registros disponibles.') {
+  contenedor.innerHTML = '';
+  const caja = document.createElement('p');
+  caja.className = 'estado-lista lista-vacia';
+  caja.textContent = mensaje;
+  contenedor.appendChild(caja);
+}
+
+/**
+ * Muestra un mensaje de error de conexión con el servidor en el contenedor indicado.
+ * @param {HTMLElement} contenedor
+ * @param {string} [mensaje='Error de conexión con el servidor.']
+ */
+export function mostrarErrorServidor(contenedor, mensaje = 'Error de conexión con el servidor.') {
+  contenedor.innerHTML = '';
+  const caja = document.createElement('p');
+  caja.className = 'estado-lista estado-error-servidor';
+  caja.setAttribute('role', 'alert');
+  caja.textContent = mensaje;
+  contenedor.appendChild(caja);
 }
 
 /**
@@ -19,6 +64,11 @@ function obtenerNombreCategoria(categorias, categoriaId) {
 export function pintarListado(productos, categorias, contenedor, alSeleccionar) {
   contenedor.innerHTML = '';
 
+  if (productos.length === 0) {
+    mostrarListaVacia(contenedor, 'No hay productos que coincidan con la búsqueda o filtros seleccionados.');
+    return;
+  }
+
   productos.forEach((producto) => {
     const nombreCategoria = obtenerNombreCategoria(categorias, producto.categoriaId);
     const claseStock = producto.stock ? 'disponible' : 'agotado';
@@ -27,19 +77,29 @@ export function pintarListado(productos, categorias, contenedor, alSeleccionar) 
     const tarjeta = document.createElement('article');
     tarjeta.className = 'tarjeta-producto';
 
-    tarjeta.innerHTML = `
-      <span class="badge-categoria">${nombreCategoria}</span>
-      <h3>${producto.nombre}</h3>
-      <p class="precio">${producto.precio} €</p>
-      <p class="estado-stock ${claseStock}">${textoStock}</p>
-      <button type="button" class="btn-detalle" ${!producto.stock ? 'disabled' : ''}>
-        Ver ficha completa
-      </button>
-    `;
+    const badge = document.createElement('span');
+    badge.className = 'badge-categoria';
+    badge.textContent = nombreCategoria;
 
-    const boton = tarjeta.querySelector('.btn-detalle');
+    const titulo = document.createElement('h3');
+    titulo.textContent = producto.nombre;
+
+    const precio = document.createElement('p');
+    precio.className = 'precio';
+    precio.textContent = `${producto.precio} €`;
+
+    const stock = document.createElement('p');
+    stock.className = `estado-stock ${claseStock}`;
+    stock.textContent = textoStock;
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'btn-detalle';
+    boton.disabled = !producto.stock;
+    boton.textContent = 'Ver ficha completa';
     boton.addEventListener('click', () => alSeleccionar(producto, nombreCategoria));
 
+    tarjeta.append(badge, titulo, precio, stock, boton);
     contenedor.appendChild(tarjeta);
   });
 }
@@ -49,8 +109,9 @@ export function pintarListado(productos, categorias, contenedor, alSeleccionar) 
  * @param {Object} producto
  * @param {string} nombreCategoria
  * @param {HTMLElement} contenedor
+ * @param {Object|null} [usuarioSesion=null]
  */
-export function pintarDetalle(producto, nombreCategoria, contenedor) {
+export function pintarDetalle(producto, nombreCategoria, contenedor, usuarioSesion = null) {
   const textoStock = producto.stock ? 'En stock' : 'Sin stock';
 
   contenedor.innerHTML = `
@@ -63,7 +124,11 @@ export function pintarDetalle(producto, nombreCategoria, contenedor) {
         <li><strong>Acompañamientos incluidos:</strong> ${producto.refrescosIncluidos} refrescos</li>
         <li><strong>Estado en barra:</strong> ${textoStock}</li>
       </ul>
-      <button type="button" class="btn-principal">Añadir a la mesa (Próximamente)</button>
+      ${
+        usuarioSesion
+          ? '<button type="button" class="btn-principal">Añadir a la mesa (Próximamente)</button>'
+          : '<p class="aviso-sesion">Inicia sesión en <a href="./login.html">Acceso VIP</a> para poder añadir productos a tu mesa.</p>'
+      }
     </article>
   `;
 }

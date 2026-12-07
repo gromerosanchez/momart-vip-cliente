@@ -19,6 +19,7 @@
           <li><a href="./barra.html">Panel Barra</a></li>
           <li><a href="./registro.html" class="active">Registro VIP</a></li>
           <li><a href="./contacto.html">Contacto VIP</a></li>
+          <li><a href="./login.html">Acceso VIP</a></li>
         </ul>
       </nav>
     </div>
@@ -57,7 +58,7 @@
           <span id="error-reg-correo" class="mensaje-error" aria-live="polite"></span>
         </div>
 
-        <div class="campo-grupo">
+        <div id="grupo-password" class="campo-grupo">
           <label for="reg-password">Contraseña</label>
           <input
             type="password"
@@ -72,7 +73,7 @@
           <span id="error-reg-password" class="mensaje-error" aria-live="polite"></span>
         </div>
 
-        <div class="campo-grupo">
+        <div id="grupo-password2" class="campo-grupo">
           <label for="reg-password2">Repetir contraseña</label>
           <input
             type="password"
@@ -123,6 +124,9 @@
 
     <section id="vista-usuarios" class="panel-listado">
       <h2>Usuarios</h2>
+      <p id="aviso-sesion-registro" class="aviso-sesion oculto" role="status">
+        Inicia sesión en <a href="./login.html">Acceso VIP</a> para poder editar o borrar usuarios.
+      </p>
       <div id="lista-usuarios" class="lista-registros"></div>
     </section>
   </main>

@@ -19,6 +19,7 @@
           <li><a href="./barra.html">Panel Barra</a></li>
           <li><a href="./registro.html">Registro VIP</a></li>
           <li><a href="./contacto.html">Contacto VIP</a></li>
+          <li><a href="./login.html">Acceso VIP</a></li>
         </ul>
       </nav>
     </div>
@@ -27,12 +28,48 @@
   <main>
     <section id="vista-listado">
       <h2>Carta Disponible</h2>
+
+      <form id="filtros-carta" class="barra-filtros" role="search" aria-label="Filtrar carta VIP">
+        <div class="campo-filtro campo-buscador">
+          <label for="buscador-productos">Buscar producto</label>
+          <input
+            type="search"
+            id="buscador-productos"
+            name="q"
+            placeholder="Ej: Barceló, vodka, cachimba..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoriaId">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="orden-productos">Ordenar por</label>
+          <select id="orden-productos" name="orden">
+            <option value="">Por defecto</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre: A - Z</option>
+          </select>
+        </div>
+      </form>
+
       <div id="contenedor-productos" class="grid-productos"></div>
     </section>
 
     <section id="vista-detalle" class="oculto">
       <button id="btn-volver" type="button">← Volver a la carta</button>
       <div id="contenedor-detalle"></div>
+    </section>
+
+    <section id="vista-ayuda" class="panel-ayuda">
+      <h2>Normas de Acceso y Horarios VIP</h2>
+      <div id="contenedor-ayuda" class="contenido-ayuda"></div>
     </section>
   </main>
 </body>
