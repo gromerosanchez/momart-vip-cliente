@@ -449,6 +449,165 @@ button {
   margin: 0;
 }
 
+/* Estados asíncronos y avisos (Hito 3) */
+.estado-formulario.es-error {
+  color: var(--color-danger);
+}
+
+.estado-lista {
+  border-radius: 10px;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem 1.25rem;
+}
+
+.estado-cargando {
+  background-color: rgba(212, 175, 55, 0.08);
+  border: 1px dashed var(--color-border);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.estado-error-servidor {
+  background-color: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.aviso-sesion {
+  background-color: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.aviso-sesion a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.btn-secundario:disabled,
+.btn-peligro:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Barra de sesión en cabecera */
+.barra-sesion {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.sesion-usuario {
+  background-color: rgba(212, 175, 55, 0.14);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+}
+
+.btn-cerrar-sesion,
+.enlace-login-cabecera {
+  font-size: 0.84rem;
+  padding: 0.4rem 0.75rem;
+  text-decoration: none;
+}
+
+/* Barra de búsqueda, filtros y ordenación en Carta VIP */
+.barra-filtros {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-filtro label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+  background-color: var(--color-bg);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+  outline: none;
+}
+
+/* Bloque de ayuda.txt */
+.panel-ayuda {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 2.25rem;
+  padding: 1.5rem;
+}
+
+.texto-ayuda {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 1.15rem;
+  white-space: pre-wrap;
+}
+
+/* Vista de acceso VIP */
+.panel-login {
+  margin: 0 auto;
+  max-width: 540px;
+}
+
+.descripcion-login {
+  color: var(--color-muted);
+  margin-top: 0;
+}
+
+.enlace-boton {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+
 /* Utilidades */
 .oculto {
   display: none;
@@ -456,6 +615,10 @@ button {
 
 @media (max-width: 860px) {
   .layout-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-filtros {
     grid-template-columns: 1fr;
   }
 }

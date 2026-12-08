@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOMART VIP — Acceso VIP</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/login.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>MOMART VIP · Reservado 04</h1>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="./index.html">Carta VIP</a></li>
+          <li><a href="./carrito.html">Mi Mesa / Carrito</a></li>
+          <li><a href="./tracking.html">Estado Pedido</a></li>
+          <li><a href="./barra.html">Panel Barra</a></li>
+          <li><a href="./registro.html">Registro VIP</a></li>
+          <li><a href="./contacto.html">Contacto VIP</a></li>
+          <li><a href="./login.html" class="active">Acceso VIP</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel-formulario panel-login">
+      <h2>Acceso de Cliente VIP</h2>
+      <p class="descripcion-login">
+        Introduce tu nombre de usuario y correo electrónico registrados para iniciar sesión en este reservado.
+      </p>
+
+      <div id="panel-sesion-activa" class="aviso-sesion oculto" role="status"></div>
+
+      <form id="form-login" class="formulario-vip" novalidate>
+        <div class="campo-grupo">
+          <label for="login-usuario">Nombre de usuario</label>
+          <input
+            type="text"
+            id="login-usuario"
+            name="nombreUsuario"
+            required
+            minlength="3"
+            maxlength="30"
+            aria-describedby="error-login-usuario"
+            autocomplete="username"
+          >
+          <span id="error-login-usuario" class="mensaje-error" aria-live="polite"></span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="login-email">Correo electrónico</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            required
+            maxlength="100"
+            aria-describedby="error-login-email"
+            autocomplete="email"
+          >
+          <span id="error-login-email" class="mensaje-error" aria-live="polite"></span>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" id="btn-submit-login" class="btn-principal">Iniciar sesión</button>
+          <a href="./registro.html" class="btn-secundario enlace-boton">¿No tienes cuenta? Regístrate</a>
+        </div>
+        <p id="estado-login" class="estado-formulario" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
