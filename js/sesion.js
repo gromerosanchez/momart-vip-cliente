@@ -93,7 +93,7 @@ export function actualizarBarraSesion() {
   }
 
   const enlaceLogin = document.createElement('a');
-  enlaceLogin.href = './login.html';
+  enlaceLogin.href = '#/login';
   enlaceLogin.className = 'btn-secundario enlace-login-cabecera';
   enlaceLogin.textContent = 'Iniciar sesión VIP';
   barra.appendChild(enlaceLogin);

@@ -66,7 +66,7 @@ function actualizarVistaSesion() {
   panelSesionActiva.classList.remove('oculto');
   panelSesionActiva.innerHTML = `
     Sesión iniciada como <strong>${usuario.nombreUsuario}</strong> (${usuario.email}).
-    Puedes ir a <a href="./index.html">Carta VIP</a> o <a href="./registro.html">Registro VIP</a>.
+    Puedes ir a <a href="#/carta">Carta VIP</a> o <a href="#/registro">Registro VIP</a>.
   `;
 }
 

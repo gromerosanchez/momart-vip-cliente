@@ -151,5 +151,31 @@
       "mensaje": "Queremos confirmar la llegada al Reservado 04 sobre las 01:00 h.",
       "fechaEnvio": "2026-12-05T22:30:00.000Z"
     }
+  ],
+  "pedidos": [
+    {
+      "id": 1,
+      "usuario": "carlos_vip",
+      "mesa": "Reservado 04",
+      "estado": "Pendiente",
+      "fecha": "2026-12-13T00:15:00.000Z",
+      "total": 155,
+      "items": [
+        {
+          "productoId": 1,
+          "nombre": "Barceló Añejo 70cl",
+          "precio": 120,
+          "cantidad": 1,
+          "refrescos": ["Coca-Cola", "Sprite", "Tónica"]
+        },
+        {
+          "productoId": 10,
+          "nombre": "Shisha VIP",
+          "precio": 35,
+          "cantidad": 1,
+          "refrescos": []
+        }
+      ]
+    }
   ]
 }

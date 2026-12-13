@@ -608,9 +608,24 @@ button {
   text-decoration: none;
 }
 
-/* Utilidades */
+/* Utilidades y vistas SPA */
+.vista-spa {
+  animation: aparecer-vista 0.18s ease-out;
+}
+
+@keyframes aparecer-vista {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .oculto {
-  display: none;
+  display: none !important;
 }
 
 @media (max-width: 860px) {

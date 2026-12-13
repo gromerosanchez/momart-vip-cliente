@@ -1,4 +1,4 @@
-import { obtenerTodos } from './almacen.js';
+import { obtenerTodos, obtenerPorId } from './almacen.js';
 import {
   pintarListado,
   pintarDetalle,
@@ -6,8 +6,11 @@ import {
   mostrarErrorServidor,
 } from './ui.js';
 import { obtenerUsuarioSesion, EVENTO_SESION_CAMBIADA } from './sesion.js';
+import { Enrutador } from './router.js';
+import './login.js';
+import './registro.js';
+import './contacto.js';
 
-const seccionListado = document.querySelector('#vista-listado');
 const seccionDetalle = document.querySelector('#vista-detalle');
 const contenedorProductos = document.querySelector('#contenedor-productos');
 const contenedorDetalle = document.querySelector('#contenedor-detalle');
@@ -25,23 +28,107 @@ let categoriaActual = '';
 let temporizadorBusqueda = null;
 
 /**
- * Muestra la ficha de detalle del producto seleccionado y oculta el listado.
- * @param {Object} producto
- * @param {string} nombreCategoria
+ * Carga la ficha de detalle de un producto por su ID (soporta recarga o pegado directo de URL).
+ * @param {string|number} id
  */
-function mostrarDetalle(producto, nombreCategoria) {
-  productoActual = producto;
-  categoriaActual = nombreCategoria;
-  pintarDetalle(producto, nombreCategoria, contenedorDetalle, obtenerUsuarioSesion());
-  seccionListado.classList.add('oculto');
-  seccionDetalle.classList.remove('oculto');
+async function cargarDetallePorId(id) {
+  mostrarCargando(contenedorDetalle, 'Cargando ficha del producto...');
+
+  try {
+    if (categoriasCache.length === 0) {
+      categoriasCache = await obtenerTodos('categorias');
+    }
+
+    const producto = await obtenerPorId('productos', id);
+    const categoria = categoriasCache.find((c) => Number(c.id) === Number(producto.categoriaId));
+    const nombreCategoria = categoria ? categoria.nombre : 'General';
+
+    productoActual = producto;
+    categoriaActual = nombreCategoria;
+    pintarDetalle(producto, nombreCategoria, contenedorDetalle, obtenerUsuarioSesion());
+  } catch (error) {
+    console.error(error);
+    productoActual = null;
+    categoriaActual = '';
+    mostrarErrorServidor(
+      contenedorDetalle,
+      'No se ha podido cargar el producto solicitado. Comprueba que existe y que json-server está activo.',
+    );
+  }
+}
+
+const enrutador = new Enrutador({
+  rutaPorDefecto: '/carta',
+  rutaLogin: '/login',
+  verificarSesion: () => Boolean(obtenerUsuarioSesion()),
+  rutas: [
+    {
+      path: '/carta',
+      vistaId: 'vista-listado',
+      titulo: 'MOMART VIP — Carta Digital',
+      navHref: '#/carta',
+    },
+    {
+      path: '/detalle/:id',
+      vistaId: 'vista-detalle',
+      titulo: 'MOMART VIP — Detalle de Producto',
+      navHref: '#/carta',
+      alEntrar: ({ id }) => cargarDetallePorId(id),
+    },
+    {
+      path: '/carrito',
+      vistaId: 'vista-carrito',
+      protegida: true,
+      titulo: 'MOMART VIP — Mi Mesa / Carrito',
+      navHref: '#/carrito',
+    },
+    {
+      path: '/tracking',
+      vistaId: 'vista-tracking',
+      protegida: true,
+      titulo: 'MOMART VIP — Estado Pedido',
+      navHref: '#/tracking',
+    },
+    {
+      path: '/barra',
+      vistaId: 'vista-barra',
+      protegida: true,
+      titulo: 'MOMART VIP — Panel Barra',
+      navHref: '#/barra',
+    },
+    {
+      path: '/registro',
+      vistaId: 'vista-registro',
+      titulo: 'MOMART VIP — Registro VIP',
+      navHref: '#/registro',
+    },
+    {
+      path: '/contacto',
+      vistaId: 'vista-contacto',
+      titulo: 'MOMART VIP — Contacto VIP',
+      navHref: '#/contacto',
+    },
+    {
+      path: '/login',
+      vistaId: 'vista-login',
+      titulo: 'MOMART VIP — Acceso VIP',
+      navHref: '#/login',
+    },
+  ],
+});
+
+/**
+ * Navega a la ruta de detalle del producto seleccionado.
+ * @param {Object} producto
+ */
+function abrirDetalleProducto(producto) {
+  enrutador.navegar(`/detalle/${producto.id}`);
 }
 
 btnVolver.addEventListener('click', () => {
   productoActual = null;
   categoriaActual = '';
-  seccionDetalle.classList.add('oculto');
-  seccionListado.classList.remove('oculto');
+  enrutador.navegar('/carta');
 });
 
 /**
@@ -98,7 +185,7 @@ async function cargarProductos() {
   try {
     const parametros = construirParametrosFiltro();
     const productos = await obtenerTodos('productos', parametros);
-    pintarListado(productos, categoriasCache, contenedorProductos, mostrarDetalle);
+    pintarListado(productos, categoriasCache, contenedorProductos, abrirDetalleProducto);
   } catch (error) {
     console.error(error);
     mostrarErrorServidor(
@@ -136,7 +223,7 @@ async function cargarAyuda() {
 }
 
 /**
- * Inicializa la carta VIP cargando categorías, productos y ayuda en paralelo.
+ * Inicializa la carta VIP cargando categorías y productos.
  */
 async function inicializarCarta() {
   mostrarCargando(contenedorProductos, 'Cargando carta VIP...');
@@ -173,7 +260,9 @@ window.addEventListener(EVENTO_SESION_CAMBIADA, () => {
   if (productoActual && !seccionDetalle.classList.contains('oculto')) {
     pintarDetalle(productoActual, categoriaActual, contenedorDetalle, obtenerUsuarioSesion());
   }
+  enrutador.comprobarRutaProtegida();
 });
 
+enrutador.iniciar();
 inicializarCarta();
 cargarAyuda();

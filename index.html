@@ -13,20 +13,20 @@
       <h1>MOMART VIP · Reservado 04</h1>
       <nav aria-label="Navegación principal">
         <ul>
-          <li><a href="./index.html" class="active">Carta VIP</a></li>
-          <li><a href="./carrito.html">Mi Mesa / Carrito</a></li>
-          <li><a href="./tracking.html">Estado Pedido</a></li>
-          <li><a href="./barra.html">Panel Barra</a></li>
-          <li><a href="./registro.html">Registro VIP</a></li>
-          <li><a href="./contacto.html">Contacto VIP</a></li>
-          <li><a href="./login.html">Acceso VIP</a></li>
+          <li><a href="#/carta" class="active">Carta VIP</a></li>
+          <li><a href="#/carrito">Mi Mesa / Carrito</a></li>
+          <li><a href="#/tracking">Estado Pedido</a></li>
+          <li><a href="#/barra">Panel Barra</a></li>
+          <li><a href="#/registro">Registro VIP</a></li>
+          <li><a href="#/contacto">Contacto VIP</a></li>
+          <li><a href="#/login">Acceso VIP</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section id="vista-listado">
+    <section id="vista-listado" class="vista-spa">
       <h2>Carta Disponible</h2>
 
       <form id="filtros-carta" class="barra-filtros" role="search" aria-label="Filtrar carta VIP">
@@ -60,16 +60,295 @@
       </form>
 
       <div id="contenedor-productos" class="grid-productos"></div>
+
+      <section id="vista-ayuda" class="panel-ayuda">
+        <h2>Normas de Acceso y Horarios VIP</h2>
+        <div id="contenedor-ayuda" class="contenido-ayuda"></div>
+      </section>
     </section>
 
-    <section id="vista-detalle" class="oculto">
+    <section id="vista-detalle" class="vista-spa oculto">
       <button id="btn-volver" type="button">← Volver a la carta</button>
       <div id="contenedor-detalle"></div>
     </section>
 
-    <section id="vista-ayuda" class="panel-ayuda">
-      <h2>Normas de Acceso y Horarios VIP</h2>
-      <div id="contenedor-ayuda" class="contenido-ayuda"></div>
+    <section id="vista-carrito" class="vista-spa oculto">
+      <div class="panel-construccion">
+        <h2>Mi Mesa / Carrito</h2>
+        <p>Vista protegida lista para la siguiente fase (carrito de mesa).</p>
+      </div>
+    </section>
+
+    <section id="vista-tracking" class="vista-spa oculto">
+      <div class="panel-construccion">
+        <h2>Estado del Pedido</h2>
+        <p>Vista protegida lista para la siguiente fase (seguimiento de pedido).</p>
+      </div>
+    </section>
+
+    <section id="vista-barra" class="vista-spa oculto">
+      <div class="panel-construccion">
+        <h2>Panel de Barra</h2>
+        <p>Vista protegida lista para la siguiente fase (gestión de comandas).</p>
+      </div>
+    </section>
+
+    <section id="vista-registro" class="vista-spa layout-dos-columnas oculto">
+      <div class="panel-formulario">
+        <h2 id="titulo-formulario-registro">Registro de Cliente VIP</h2>
+        <form id="form-registro" class="formulario-vip" novalidate>
+          <div class="campo-grupo">
+            <label for="reg-usuario">Nombre de usuario</label>
+            <input
+              type="text"
+              id="reg-usuario"
+              name="usuario"
+              required
+              minlength="3"
+              maxlength="30"
+              aria-describedby="error-reg-usuario"
+              autocomplete="username"
+            >
+            <span id="error-reg-usuario" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="reg-correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="reg-correo"
+              name="correo"
+              required
+              maxlength="100"
+              aria-describedby="error-reg-correo"
+              autocomplete="email"
+            >
+            <span id="error-reg-correo" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div id="grupo-password" class="campo-grupo">
+            <label for="reg-password">Contraseña</label>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              required
+              minlength="8"
+              maxlength="64"
+              aria-describedby="error-reg-password"
+              autocomplete="new-password"
+            >
+            <span id="error-reg-password" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div id="grupo-password2" class="campo-grupo">
+            <label for="reg-password2">Repetir contraseña</label>
+            <input
+              type="password"
+              id="reg-password2"
+              name="password2"
+              required
+              minlength="8"
+              maxlength="64"
+              aria-describedby="error-reg-password2"
+              autocomplete="new-password"
+            >
+            <span id="error-reg-password2" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="reg-fecha">Fecha de nacimiento</label>
+            <input
+              type="date"
+              id="reg-fecha"
+              name="fechaNacimiento"
+              required
+              aria-describedby="error-reg-fecha"
+            >
+            <span id="error-reg-fecha" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo campo-checkbox">
+            <input
+              type="checkbox"
+              id="reg-condiciones"
+              name="aceptaCondiciones"
+              required
+              aria-describedby="error-reg-condiciones"
+            >
+            <label for="reg-condiciones">Acepto las condiciones de acceso y reserva VIP</label>
+            <span id="error-reg-condiciones" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" id="btn-submit-registro" class="btn-principal">Crear usuario</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn-secundario oculto">
+              Cancelar edición
+            </button>
+          </div>
+          <p id="estado-registro" class="estado-formulario" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="vista-usuarios" class="panel-listado">
+        <h2>Usuarios</h2>
+        <p id="aviso-sesion-registro" class="aviso-sesion oculto" role="status">
+          Inicia sesión en <a href="#/login">Acceso VIP</a> para poder editar o borrar usuarios.
+        </p>
+        <div id="lista-usuarios" class="lista-registros"></div>
+      </div>
+    </section>
+
+    <section id="vista-contacto" class="vista-spa layout-dos-columnas oculto">
+      <div class="panel-formulario">
+        <h2>Contacto VIP</h2>
+        <form id="form-contacto" class="formulario-vip" novalidate>
+          <div class="campo-grupo">
+            <label for="con-nombre">Nombre</label>
+            <input
+              type="text"
+              id="con-nombre"
+              name="nombre"
+              required
+              minlength="2"
+              maxlength="60"
+              aria-describedby="error-con-nombre"
+              autocomplete="name"
+            >
+            <span id="error-con-nombre" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="con-correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="con-correo"
+              name="correo"
+              required
+              maxlength="100"
+              aria-describedby="error-con-correo"
+              autocomplete="email"
+            >
+            <span id="error-con-correo" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="con-telefono">Teléfono <span id="etiqueta-telefono-opcional">(opcional)</span></label>
+            <input
+              type="tel"
+              id="con-telefono"
+              name="telefono"
+              maxlength="16"
+              placeholder="Ej: 600123456"
+              aria-describedby="error-con-telefono"
+              autocomplete="tel"
+            >
+            <span id="error-con-telefono" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo campo-checkbox">
+            <input
+              type="checkbox"
+              id="con-llamar"
+              name="prefiereLlamada"
+              aria-describedby="error-con-llamar"
+            >
+            <label for="con-llamar">Prefiero que me llaméis</label>
+            <span id="error-con-llamar" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="con-motivo">Motivo de la consulta</label>
+            <select id="con-motivo" name="motivo" required aria-describedby="error-con-motivo">
+              <option value="">Selecciona un motivo...</option>
+              <option value="reserva-mesa">Reservar mesa / reservado VIP</option>
+              <option value="consulta-carta">Consulta sobre botellas o cachimbas</option>
+              <option value="incidencia-pedido">Incidencia con un pedido</option>
+              <option value="evento-privado">Evento privado o cumpleaños</option>
+              <option value="otro">Otra consulta</option>
+            </select>
+            <span id="error-con-motivo" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="con-mensaje">Mensaje</label>
+            <textarea
+              id="con-mensaje"
+              name="mensaje"
+              required
+              minlength="10"
+              maxlength="300"
+              rows="4"
+              aria-describedby="error-con-mensaje"
+            ></textarea>
+            <div class="pie-campo">
+              <span id="error-con-mensaje" class="mensaje-error" aria-live="polite"></span>
+              <span id="contador-mensaje" class="contador-caracteres">0 / 300</span>
+            </div>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" class="btn-principal">Enviar mensaje</button>
+          </div>
+          <p id="estado-contacto" class="estado-formulario" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="vista-mensajes" class="panel-listado">
+        <h2>Mensajes enviados</h2>
+        <p id="aviso-sesion-contacto" class="aviso-sesion oculto" role="status">
+          Inicia sesión en <a href="#/login">Acceso VIP</a> para poder borrar mensajes.
+        </p>
+        <div id="lista-mensajes" class="lista-registros"></div>
+      </div>
+    </section>
+
+    <section id="vista-login" class="vista-spa oculto">
+      <div class="panel-formulario panel-login">
+        <h2>Acceso de Cliente VIP</h2>
+        <p class="descripcion-login">
+          Introduce tu nombre de usuario y correo electrónico registrados para iniciar sesión en este reservado.
+        </p>
+
+        <div id="panel-sesion-activa" class="aviso-sesion oculto" role="status"></div>
+
+        <form id="form-login" class="formulario-vip" novalidate>
+          <div class="campo-grupo">
+            <label for="login-usuario">Nombre de usuario</label>
+            <input
+              type="text"
+              id="login-usuario"
+              name="nombreUsuario"
+              required
+              minlength="3"
+              maxlength="30"
+              aria-describedby="error-login-usuario"
+              autocomplete="username"
+            >
+            <span id="error-login-usuario" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="login-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              required
+              maxlength="100"
+              aria-describedby="error-login-email"
+              autocomplete="email"
+            >
+            <span id="error-login-email" class="mensaje-error" aria-live="polite"></span>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" id="btn-submit-login" class="btn-principal">Iniciar sesión</button>
+            <a href="#/registro" class="btn-secundario enlace-boton">¿No tienes cuenta? Regístrate</a>
+          </div>
+          <p id="estado-login" class="estado-formulario" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
   </main>
 </body>

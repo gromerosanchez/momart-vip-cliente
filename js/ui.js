@@ -127,7 +127,7 @@ export function pintarDetalle(producto, nombreCategoria, contenedor, usuarioSesi
       ${
         usuarioSesion
           ? '<button type="button" class="btn-principal">Añadir a la mesa (Próximamente)</button>'
-          : '<p class="aviso-sesion">Inicia sesión en <a href="./login.html">Acceso VIP</a> para poder añadir productos a tu mesa.</p>'
+          : '<p class="aviso-sesion">Inicia sesión en <a href="#/login">Acceso VIP</a> para poder añadir productos a tu mesa.</p>'
       }
     </article>
   `;
